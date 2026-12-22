@@ -43,3 +43,174 @@
   - {id: b, core: true,  text: Single characters make sequences very long and slow.}
   - {id: c, core: true,  text: "Subwords are the middle ground: common words are one token and rare words are split."}
   - {id: d, core: false, text: "At least one practical effect: cost and limits are in tokens, some languages use more tokens, or the model does not see letters."}
+
+# DRAFT. Claude wrote the Key Points below from the Reference Answers. A person has not approved them.
+"#39":
+  - {id: a, core: true, draft: true, text: "It only proves that the model can find one distinctive sentence in unrelated text, an easy task."}
+  - {id: b, core: true, draft: true, text: "It does not test harder work: combining facts, counting, similar or contradictory passages, or saying the answer is absent."}
+  - {id: c, core: false, draft: true, text: "Test with your own documents and questions at real sizes."}
+"#45":
+  - {id: a, core: true, draft: true, text: "For the same input and the same answer, cache the response."}
+  - {id: b, core: true, draft: true, text: "For consistent behavior, use structured outputs, fixed options or clear decision rules."}
+  - {id: c, core: true, draft: true, text: "For variety, ask for distinct options or vary the prompt."}
+  - {id: d, core: false, draft: true, text: "For evals, pin the model version and run each case several times; or use a model that supports the settings."}
+"#42":
+  - {id: a, core: true, draft: true, text: "Effort trades quality against cost and latency, and more is not always better."}
+  - {id: b, core: true, draft: true, text: "Test several effort levels on an eval and pick the lowest that meets the quality bar."}
+  - {id: c, core: false, draft: true, text: "At least one risk: overthinking, cut-off answers, a high bill, or code that depends on the visible reasoning."}
+"#57":
+  - {id: a, core: true, draft: true, text: "Closed APIs are easy to start with and usually stronger on the hardest tasks."}
+  - {id: b, core: true, draft: true, text: "Open-weight models give control of data and versions, and can be cheaper at high steady volume, but you must run them."}
+  - {id: c, core: false, draft: true, text: "Decide with evals on your own tasks, or combine both."}
+"#2":
+  - {id: a, core: true, draft: true, text: "Attention lets each token gather information from earlier tokens."}
+  - {id: b, core: true, draft: true, text: "A feed-forward network processes each token on its own."}
+  - {id: c, core: false, draft: true, text: "Each step adds its result to the input (residual connection), or normalization keeps values stable."}
+"#3":
+  - {id: a, core: true, draft: true, text: "Self-attention lets each token decide which earlier tokens are relevant to it."}
+  - {id: b, core: true, draft: true, text: "The query is what a token looks for, the key is how it is found, and the value is what it passes on."}
+  - {id: c, core: true, draft: true, text: "Queries are compared with keys, and the values are combined with more weight on the best matches."}
+  - {id: d, core: false, draft: true, text: "The weights are computed again for each input."}
+"#33":
+  - {id: a, core: true, draft: true, text: "Logprobs are how likely the model considered each token it produced."}
+  - {id: b, core: true, draft: true, text: "At least one use: confidence scores, routing uncertain cases, flagging doubtful values or debugging."}
+  - {id: c, core: false, draft: true, text: "High confidence does not mean correct, so thresholds need testing."}
+"#44":
+  - {id: a, core: true, draft: true, text: "Limits counted in tokens break: outputs get cut off or less context fits."}
+  - {id: b, core: true, draft: true, text: "Cost per task rises."}
+  - {id: c, core: false, draft: true, text: "Replay real traffic on both models and compare token use per route."}
+"#34":
+  - {id: a, core: true, draft: true, text: "Pretraining learns to predict text from a huge amount of data."}
+  - {id: b, core: true, draft: true, text: "Supervised fine-tuning learns from examples of good answers."}
+  - {id: c, core: true, draft: true, text: "Reinforcement learning rewards preferred or verifiably correct results."}
+  - {id: d, core: false, draft: true, text: "Mid-training continues on selected data, or the later stages turn a text predictor into an assistant."}
+"#54":
+  - {id: a, core: true, draft: true, text: "A small student model is trained to imitate a large teacher model."}
+  - {id: b, core: true, draft: true, text: "The benefit is a cheaper and faster model for a specific need."}
+  - {id: c, core: false, draft: true, text: "At least one limit: it inherits mistakes, the data needs filtering, or provider terms can forbid it."}
+"#5":
+  - {id: a, core: true, draft: true, text: "Causal masking stops each token from seeing the tokens after it."}
+  - {id: b, core: true, draft: true, text: "Without it, the model would see the answer that it must predict during training."}
+"#16":
+  - {id: a, core: true, draft: true, text: "A small fast model drafts several tokens and the large model checks them together."}
+  - {id: b, core: true, draft: true, text: "The acceptance rule keeps the results as if the large model had written them alone."}
+  - {id: c, core: false, draft: true, text: "It is faster because checking several tokens costs little more than producing one."}
+"#17.1":
+  - {id: a, core: true, draft: true, text: "Choose a few varied examples that represent real inputs and edge cases."}
+  - {id: b, core: false, draft: true, text: "Check on an eval that the examples help."}
+"#17.2":
+  - {id: a, core: true, draft: true, text: "Gives a concrete case where a prompt was not enough and fine-tuning fixed it."}
+  - {id: b, core: false, draft: true, text: "Says how the two were compared, or why the behavior was hard to get with a prompt."}
+"#52.1":
+  - {id: a, core: true, draft: true, text: "Check that the claims in the answer are supported by the retrieved text."}
+  - {id: b, core: true, draft: true, text: "Evaluate retrieval separately from the answer."}
+  - {id: c, core: false, draft: true, text: "Include unanswerable questions, or check the automatic judge against human labels."}
+"#52.2":
+  - {id: a, core: true, draft: true, text: "When the goal is to create rather than report facts, such as fiction, brainstorming or synthetic data."}
+"#62.1":
+  - {id: a, core: true, draft: true, text: "Only when the facts are stable and retrieval is not practical."}
+  - {id: b, core: false, draft: true, text: "Fine-tuning loses easy updates, citations or deletion, so retrieval stays the default."}
+"#62.2":
+  - {id: a, core: true, draft: true, text: "Evidence that edits are reliable: they survive rephrasing and update related facts."}
+  - {id: b, core: true, draft: true, text: "Edits do not damage unrelated behavior."}
+  - {id: c, core: false, draft: true, text: "Edits can be audited and rolled back."}
+"#39.1":
+  - {id: a, core: true, draft: true, text: "Make near-copies of real passages that differ in an important detail."}
+  - {id: b, core: false, draft: true, text: "Ask questions that only the correct passage answers."}
+"#39.2":
+  - {id: a, core: true, draft: true, text: "It is a different failure: the model invents an answer instead of saying it is not there."}
+  - {id: b, core: false, draft: true, text: "An average score would hide it."}
+"#46.1":
+  - {id: a, core: true, draft: true, text: "Place the needed information at different positions and increase the length."}
+  - {id: b, core: true, draft: true, text: "Use your own documents and realistic questions."}
+  - {id: c, core: false, draft: true, text: "The usable length is where quality drops below your bar."}
+"#46.2":
+  - {id: a, core: true, draft: true, text: "The needle is distinctive and easy to find."}
+  - {id: b, core: true, draft: true, text: "Real tasks need combining or reasoning over several facts, which is harder."}
+"#11.1":
+  - {id: a, core: true, draft: true, text: "The computation is not fully deterministic, because of batching or floating-point differences."}
+  - {id: b, core: false, draft: true, text: "A small difference can flip a near tie, or the provider can change the model."}
+"#11.2":
+  - {id: a, core: true, draft: true, text: "A low temperature, for stable scores."}
+  - {id: b, core: false, draft: true, text: "It is still not deterministic, so also use a rubric, repeated runs or human calibration."}
+"#12.1":
+  - {id: a, core: true, draft: true, text: "Always taking the top token can return to the same phrase again and again, with no way out."}
+"#12.2":
+  - {id: a, core: true, draft: true, text: "When the model is unsure, probability is spread out, so the set includes poor tokens."}
+"#45.1":
+  - {id: a, core: true, draft: true, text: "Call several times and take the most frequent answer."}
+  - {id: b, core: true, draft: true, text: "Use fixed answer options so that answers can be counted."}
+  - {id: c, core: false, draft: true, text: "Define what happens on a tie, or note the extra cost."}
+"#45.2":
+  - {id: a, core: true, draft: true, text: "In one central layer, such as the API gateway or client wrapper, with a configuration per model."}
+"#42.1":
+  - {id: a, core: true, draft: true, text: "Route by task type or difficulty, with simple rules or a small classifier."}
+  - {id: b, core: false, draft: true, text: "Validate with an eval, or escalate when a check fails."}
+"#42.2":
+  - {id: a, core: true, draft: true, text: "Monitor quality, latency and cost on real traffic."}
+  - {id: b, core: false, draft: true, text: "Run the eval again after a model or traffic change."}
+"#53.1":
+  - {id: a, core: true, draft: true, text: "A result that can be checked gives a reliable automatic reward."}
+  - {id: b, core: false, draft: true, text: "It works at large scale without human judges."}
+"#53.2":
+  - {id: a, core: true, draft: true, text: "Test effort levels on an eval for each type of request."}
+  - {id: b, core: true, draft: true, text: "Pick the lowest level that meets the quality bar."}
+"#13.1":
+  - {id: a, core: true, draft: true, text: "When many requests reuse the same long beginning."}
+  - {id: b, core: false, draft: true, text: "The reuse must happen while the cache is alive, or writing the cache must pay back."}
+"#13.2":
+  - {id: a, core: true, draft: true, text: "The cache no longer matches, so the rest of the prompt is processed again."}
+  - {id: b, core: false, draft: true, text: "Cost or time to first token goes up."}
+"#24.1":
+  - {id: a, core: true, draft: true, text: "Measure time to first token separately from output speed."}
+  - {id: b, core: false, draft: true, text: "Change input length and output length one at a time, or check queueing."}
+"#24.2":
+  - {id: a, core: true, draft: true, text: "Sending less text is cheaper and faster."}
+  - {id: b, core: false, draft: true, text: "At least one more reason: quality with long inputs, data larger than the window, citations or access control."}
+"#57.1":
+  - {id: a, core: true, draft: true, text: "When volume is high and steady enough to keep the hardware busy."}
+  - {id: b, core: false, draft: true, text: "Count the full operating cost, or data control can require it anyway."}
+"#57.2":
+  - {id: a, core: true, draft: true, text: "Whether the data is used for training and how long it is kept."}
+  - {id: b, core: false, draft: true, text: "At least one more: where it is processed, who can access it, contract and compliance, or removing the data first."}
+"#9.1":
+  - {id: a, core: true, draft: true, text: "Tokenizers differ, so the same Portuguese text gives a different number of tokens per model."}
+  - {id: b, core: false, draft: true, text: "Compare cost per task on real samples, not only price per token."}
+"#9.2":
+  - {id: a, core: true, draft: true, text: "The model sees tokens, not letters, and spelling makes each letter visible as its own token."}
+"#2.1":
+  - {id: a, core: true, draft: true, text: "Earlier information is preserved, because each layer only adds a change."}
+  - {id: b, core: true, draft: true, text: "It makes very deep models trainable."}
+"#2.2":
+  - {id: a, core: true, draft: true, text: "Tokens could not exchange information, so the model could not use context."}
+"#3.1":
+  - {id: a, core: true, draft: true, text: "The key decides whether a token is relevant, and the value is the information passed on."}
+  - {id: b, core: false, draft: true, text: "Separate versions let the model learn each job independently."}
+"#3.2":
+  - {id: a, core: true, draft: true, text: "Each token is compared with all earlier tokens, so work grows roughly with the square of the length."}
+  - {id: b, core: false, draft: true, text: "The memory for the cache also grows."}
+"#33.1":
+  - {id: a, core: true, draft: true, text: "Accept confident answers and send low-confidence cases to a stronger model or a person."}
+  - {id: b, core: true, draft: true, text: "Validate the threshold on labeled data."}
+  - {id: c, core: false, draft: true, text: "Monitor it, because a model change moves the scores."}
+"#44.1":
+  - {id: a, core: true, draft: true, text: "A hard limit shows first: cut-off outputs, broken JSON or rate-limit errors."}
+"#44.2":
+  - {id: a, core: true, draft: true, text: "The tokenizer splits each language and code differently."}
+  - {id: b, core: false, draft: true, text: "So measure each kind of traffic."}
+"#34.1":
+  - {id: a, core: true, draft: true, text: "The model learns to answer confidently about facts that it does not really know."}
+"#34.2":
+  - {id: a, core: true, draft: true, text: "Correct results can be checked automatically, so reasoning that reaches them is reinforced."}
+  - {id: b, core: false, draft: true, text: "It works at large scale without human judges."}
+"#54.1":
+  - {id: a, core: true, draft: true, text: "Check correctness or quality, automatically or with a judge or human sample."}
+  - {id: b, core: false, draft: true, text: "At least one more: remove duplicates, keep variety, remove unsafe data or keep test data out."}
+"#54.2":
+  - {id: a, core: true, draft: true, text: "Compare it on a held-out set of real examples against a bar set in advance."}
+  - {id: b, core: false, draft: true, text: "Also check that cost and latency meet the goal, or monitor in production."}
+"#5.1":
+  - {id: a, core: true, draft: true, text: "It would learn to copy the next token instead of predicting it, and would fail at generation."}
+"#16.1":
+  - {id: a, core: true, draft: true, text: "Compare latency with and without it on the same real traffic and load."}
+  - {id: b, core: false, draft: true, text: "Track the share of accepted draft tokens."}

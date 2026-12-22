@@ -5,7 +5,7 @@ The user is asleep. They expect a working app when they wake up. Work to the end
 ## Read first
 - `CONTEXT.md`: glossary. Use its terms in code and UI (Question, Attempt, Rating, Topic, ...).
 - `DESIGN.md` and `design/stitch/B-*-topic.png`: the approved design (design B).
-- `llm-fundamentals/questions.md`: 22 Questions (16 marked ⭐) with Reference Answers and Follow-ups. 41 follow-ups, 63 Questions in total. Mermaid diagrams and code blocks. `matrix.md` is empty.
+- `llm-fundamentals/questions.md`: 22 Questions (16 marked ⭐) with Reference Answers and Follow-ups. 41 follow-ups, 63 Questions in total. Mermaid diagrams and code blocks.
 
 ## App
 Local, single user, on the user's computer only. Next.js + TypeScript in `app/`. JSON/YAML files for data. No database, no auth, no deploy.

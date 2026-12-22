@@ -26,6 +26,7 @@ function QuestionMeta({ question }: { question: QuestionView }) {
           <StarIcon size={14} /> essential
         </span>
       )}
+      {question.parentPrompt && <span className="parent">{question.parentPrompt}</span>}
     </p>
   )
 }
@@ -34,7 +35,7 @@ export function Study({ next }: { next: QuestionView | null }) {
   const router = useRouter()
   const [attempt, setAttempt] = useState('')
   const [grading, setGrading] = useState(false)
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState<{ title: string; message: string }>()
   // The graded Question is kept here: the server moves to the next one as soon as the Review is saved.
   const [graded, setGraded] = useState<{ question: QuestionView; view: ResultView }>()
   const [loading, startTransition] = useTransition()
@@ -50,12 +51,15 @@ export function Study({ next }: { next: QuestionView | null }) {
         body: JSON.stringify({ questionId: question.id, attempt }),
       })
       const body = await response.json()
-      if (!response.ok) throw new Error(body.error)
+      if (!response.ok) {
+        setError({ title: response.status === 409 ? 'Not saved.' : 'Grader error.', message: body.error })
+        return
+      }
       setGraded({ question, view: body })
       setAttempt('')
       router.refresh()
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+      setError({ title: 'Grader error.', message: e instanceof Error ? e.message : String(e) })
     } finally {
       setGrading(false)
     }
@@ -69,16 +73,14 @@ export function Study({ next }: { next: QuestionView | null }) {
     return <Result {...graded} onNext={showNext} />
   }
 
+  if (loading) return <div className="empty">Loading…</div>
+
   if (!next) {
     return (
       <div className="empty">
-        <h2>{loading ? 'Loading…' : 'Nothing to study now'}</h2>
-        {!loading && (
-          <>
-            <p>No Question is due, and today&apos;s new Questions are done. Come back tomorrow.</p>
-            <Link href="/progress">See Progress</Link>
-          </>
-        )}
+        <h2>Nothing to study now</h2>
+        <p>No Question is due, and today&apos;s new Questions are done. Come back tomorrow.</p>
+        <Link href="/progress">See Progress</Link>
       </div>
     )
   }
@@ -114,7 +116,7 @@ export function Study({ next }: { next: QuestionView | null }) {
           <div role="alert" className="grader-error">
             <AlertIcon />
             <div>
-              <strong>Grader error.</strong> {error}
+              <strong>{error.title}</strong> {error.message}
               <br />
               Your Attempt is still here. No Review was saved.
             </div>

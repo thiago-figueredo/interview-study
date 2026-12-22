@@ -2,7 +2,7 @@ import type { Rating } from 'spaced-repetition'
 import type { GraderResult, KeyPoint, Question } from './types'
 
 /** What the browser gets before an Attempt: no Reference Answer and no Key Points. */
-export type QuestionView = Pick<Question, 'id' | 'parentId' | 'topic' | 'prompt' | 'essential'>
+export type QuestionView = Pick<Question, 'id' | 'parentId' | 'parentPrompt' | 'topic' | 'prompt' | 'essential'>
 
 export type ResultView = {
   attempt: string
@@ -13,8 +13,8 @@ export type ResultView = {
   referenceAnswer: string
 }
 
-export const toQuestionView = ({ id, parentId, topic, prompt, essential }: Question): QuestionView => ({
-  id, parentId, topic, prompt, essential,
+export const toQuestionView = ({ id, parentId, parentPrompt, topic, prompt, essential }: Question): QuestionView => ({
+  id, parentId, parentPrompt, topic, prompt, essential,
 })
 
 export const MAX_ATTEMPT_LENGTH = 10_000

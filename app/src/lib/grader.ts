@@ -49,7 +49,15 @@ const escapeTags = (text: string) => text.replaceAll('<', '&lt;')
 
 function userMessage(question: Question, attempt: string) {
   const points = question.keyPoints.map((p) => `- ${p.id}: ${p.text}`).join('\n')
-  return `<question>
+  const parent = question.parentPrompt
+    ? `This is a follow-up to the question below. Grade only the follow-up.
+<parent_question>
+${question.parentPrompt}
+</parent_question>
+
+`
+    : ''
+  return `${parent}<question>
 ${question.prompt}
 </question>
 
@@ -78,13 +86,21 @@ const schemaFor = (question: Question) =>
 export const claudeGrader = (client: Anthropic): Grader => ({
   model: MODEL,
   async grade(question, attempt) {
-    const response = await client.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      system: SYSTEM,
-      messages: [{ role: 'user', content: userMessage(question, attempt) }],
-      output_config: { effort: 'medium', format: zodOutputFormat(schemaFor(question)) },
-    })
+    const response = await client.messages
+      .parse({
+        model: MODEL,
+        max_tokens: 16000,
+        system: SYSTEM,
+        messages: [{ role: 'user', content: userMessage(question, attempt) }],
+        output_config: { effort: 'medium', format: zodOutputFormat(schemaFor(question)) },
+      })
+      .catch((error) => {
+        // The SDK throws this class itself for a reply that does not fit the schema, such as cut-off JSON.
+        if (error instanceof Anthropic.AnthropicError && !(error instanceof Anthropic.APIError)) {
+          throw new GraderError('The Grader gave no usable result (the reply did not fit the format).')
+        }
+        throw error
+      })
     const output = response.parsed_output
     if (response.stop_reason !== 'end_turn' || !output) {
       throw new GraderError(`The Grader gave no usable result (stop reason: ${response.stop_reason}).`)

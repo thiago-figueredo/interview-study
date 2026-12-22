@@ -49,7 +49,7 @@ function loadGuide(root: string, { dir, topic }: (typeof GUIDES)[number]): Quest
         const followUpId = `${id}.${i + 1}`
         const answer = followUps.get(followUpId)
         if (!answer) throw new Error(`${followUpId} has no Reference Answer`)
-        return question({ id: followUpId, parentId: id, title: text, prompt: text, essential: false, referenceAnswer: answer })
+        return question({ id: followUpId, parentId: id, parentPrompt: prompt, title: text, prompt: text, essential: false, referenceAnswer: answer })
       }),
     ]
   })

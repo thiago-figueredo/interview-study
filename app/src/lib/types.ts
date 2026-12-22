@@ -6,6 +6,8 @@ export type Question = {
   /** Original number: `#17`, or `#17.1` for a Follow-up Question. */
   id: string
   parentId?: string
+  /** A follow-up can make no sense without its parent's prompt. */
+  parentPrompt?: string
   topic: string
   title: string
   prompt: string

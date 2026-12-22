@@ -41,3 +41,19 @@ describe('claudeGrader', () => {
     await expect(claudeGrader(client).grade(question, 'x')).rejects.toBeInstanceOf(GraderError)
   })
 })
+
+describe('claudeGrader with a follow-up or a broken reply', () => {
+  const output = { key_points: { a: true, b: true }, false_statements: [], clear: true, short: true }
+
+  it('tells the model the parent Question of a follow-up', async () => {
+    const { client, parse } = clientThatReplies({ stop_reason: 'end_turn', parsed_output: output })
+    await claudeGrader(client).grade({ ...question, parentId: '#0', parentPrompt: 'How do you tune it?' }, 'x')
+    expect(parse.mock.calls[0][0].messages[0].content).toContain('How do you tune it?')
+  })
+
+  it('reports a reply that the SDK cannot parse as a GraderError', async () => {
+    const parse = vi.fn().mockRejectedValue(new Anthropic.AnthropicError('Failed to parse structured output'))
+    const client = { messages: { parse } } as unknown as Anthropic
+    await expect(claudeGrader(client).grade(question, 'x')).rejects.toBeInstanceOf(GraderError)
+  })
+})

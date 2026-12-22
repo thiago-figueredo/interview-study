@@ -8,3 +8,6 @@ data/
 design/stitch/A-*
 design/stitch/B-*-v[0-9].png
 design/stitch/B-1-study-answering.png
+next-env.d.ts
+*.tsbuildinfo
+evals/results/*.partial.jsonl

@@ -6,6 +6,8 @@ import type { Store } from './store'
 import type { Question, Review } from './types'
 
 export class NotInQueueError extends Error {
+  override name = 'NotInQueueError'
+
   constructor(id: string) {
     super(`Question ${id} is not in the queue. Reload the page.`)
   }

@@ -35,6 +35,7 @@
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
     "spaced-repetition": "github:thiago-figueredo/spaced-repetition#92282291102140211c39f1202af0b5b4106dfb76",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"

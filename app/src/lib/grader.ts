@@ -11,7 +11,22 @@ export type Grader = {
 }
 
 /** A Grader failure with a message that is safe to show to the learner. */
-export class GraderError extends Error {}
+export class GraderError extends Error {
+  // Checked by name: each server bundle has its own copy of this class.
+  override name = 'GraderError'
+}
+
+/** Turns an API failure into a GraderError. Call it where the Anthropic client was made. */
+export function toGraderError(error: unknown): GraderError {
+  if (error instanceof GraderError) return error
+  if (error instanceof Anthropic.APIConnectionError) return new GraderError('Could not reach the Anthropic API.')
+  if (error instanceof Anthropic.APIError) {
+    const detail = (error.error as { error?: { message?: string } } | undefined)?.error?.message
+    return new GraderError(`Anthropic API error ${error.status}: ${detail ?? 'no detail'}`)
+  }
+  console.error(error instanceof Error ? error.message : error)
+  return new GraderError('The Attempt could not be graded. See the server log.')
+}
 
 const SYSTEM = `You grade a learner's Attempt at an interview question. You report facts about the Attempt; other code computes the Rating.
 

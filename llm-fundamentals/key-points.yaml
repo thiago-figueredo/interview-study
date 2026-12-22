@@ -1,0 +1,45 @@
+# Approved by the user on 2026-12-21. core: true = Core Point.
+"#17":
+  - {id: a, core: true,  text: In-context learning means the model does the task from instructions and examples in the prompt, with no change to its weights.}
+  - {id: b, core: true,  text: Use the prompt when the task is easy to describe, changes often, has low volume or is still in iteration.}
+  - {id: c, core: true,  text: "Fine-tune when the task is stable and high-volume with good examples, or needs a smaller model, or the behavior is hard to describe."}
+"#52":
+  - {id: a, core: true,  text: The model is trained to produce plausible text, not to check truth.}
+  - {id: b, core: false, text: "At least one more cause: guessing was rewarded, knowledge is compressed with no sources or has a cutoff, or the model stays consistent with what it invented."}
+  - {id: c, core: true,  text: Ground the model in source text (retrieval or tools).}
+  - {id: d, core: false, text: "At least one more mitigation: permission to say it does not know, a verification pass, or product design with sources or human review."}
+  - {id: e, core: false, text: Mitigations reduce hallucination but do not remove it.}
+"#62":
+  - {id: a, core: true,  text: Do not build the product on model editing.}
+  - {id: b, core: true,  text: "At least one real problem of editing: related facts do not update, unrelated facts are damaged, rephrased questions fail, or there is no audit and rollback."}
+  - {id: c, core: true,  text: Use retrieval or tool calls for facts.}
+  - {id: d, core: false, text: "At least one advantage of retrieval: instant updates, citations, separate customer data or deletion."}
+"#46":
+  - {id: a, core: true,  text: Models use information at the start or end of the context better than information in the middle.}
+  - {id: b, core: false, text: "At least one practical action: put critical material at the start or end, summarize, retrieve only relevant passages, or measure it."}
+"#11":
+  - {id: a, core: true,  text: Temperature changes how much the most likely next tokens dominate the choice.}
+  - {id: b, core: true,  text: Low gives predictable output and high gives more variety.}
+  - {id: c, core: false, text: It does not change the ranking of the tokens.}
+"#12":
+  - {id: a, core: true,  text: Greedy always takes the most likely token.}
+  - {id: b, core: true,  text: Top-k samples from a fixed number of the best tokens.}
+  - {id: c, core: true,  text: Top-p samples from the best tokens up to a total probability, so the number of options changes with the model's certainty.}
+  - {id: d, core: false, text: Top-k and top-p cut off very unlikely tokens.}
+"#53":
+  - {id: a, core: true,  text: Reasoning models are further trained to work through a problem before they answer.}
+  - {id: b, core: true,  text: "Use them for hard multi-step problems, where being right matters more than speed."}
+  - {id: c, core: false, text: "Do not use them for simple, high-volume or time-sensitive tasks."}
+"#13":
+  - {id: a, core: true,  text: The KV cache stores information about earlier tokens.}
+  - {id: b, core: true,  text: It makes generation fast because that information is not computed again for each new token.}
+  - {id: c, core: false, text: "It costs GPU memory, which grows with context length and users."}
+"#24":
+  - {id: a, core: true,  text: The delay shows in both phases.}
+  - {id: b, core: true,  text: "Reading the prompt: work grows faster than the text, so the first token takes longer."}
+  - {id: c, core: true,  text: "Writing: each step reads a larger cache, so output is slower or serves fewer users."}
+"#9":
+  - {id: a, core: true,  text: Whole words cannot cover new or rare words, typos, code and all languages.}
+  - {id: b, core: true,  text: Single characters make sequences very long and slow.}
+  - {id: c, core: true,  text: "Subwords are the middle ground: common words are one token and rare words are split."}
+  - {id: d, core: false, text: "At least one practical effect: cost and limits are in tokens, some languages use more tokens, or the model does not see letters."}
